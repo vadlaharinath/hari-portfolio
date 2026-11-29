@@ -1,4 +1,6 @@
-import { memo } from "react";
+import { memo, useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   FaGraduationCap,
   FaCode,
@@ -61,21 +63,50 @@ const ABOUT_STREAM_SKILLS = [
 ];
 
 function About() {
+  const avatarRingRef = useRef(null);
+
+  useEffect(() => {
+    const el = avatarRingRef.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        { clipPath: "circle(24% at 50% 50%)", scale: 0.94 },
+        {
+          clipPath: "circle(75% at 50% 50%)",
+          scale: 1,
+          duration: 0.85,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 85%",
+            toggleActions: "play none none none",
+            fastScrollEnd: true,
+          },
+        }
+      );
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section className="about-section" id="about">
       <div className="about-container">
         {/* Left Side: Avatar Composition with Floating Badges (Natural Photo) */}
         <div className="about-avatar-side">
           <div className="about-avatar-composition">
-            {/* Ambient Aura Glow */}
-            <div className="about-aura-glow" />
-
-            {/* Clean Gradient Ring (NO hue-rotate filter so photo stays 100% natural) */}
-            <div className="about-avatar-ring">
+            {/* Clean Ring with Image Mask Reveal (NO hue-rotate filter so photo stays 100% natural) */}
+            <div className="about-avatar-ring" ref={avatarRingRef}>
               <img
                 src="/hari.jpeg"
                 loading="eager"
                 alt="Vadla Harinath"
+                width="400"
+                height="400"
                 className="about-avatar-img"
               />
             </div>
@@ -127,9 +158,9 @@ function About() {
                 Sathyabama Institute of Science and Technology
               </span>
               . I have solid, hands-on knowledge across both{" "}
-              <strong style={{ color: "#4338ca" }}>MERN Stack</strong> (React,
+              <strong style={{ color: "var(--scene-accent)" }}>MERN Stack</strong> (React,
               Node.js, Express, MongoDB) and{" "}
-              <strong style={{ color: "#b45309" }}>Java Full Stack</strong> (Java,
+              <strong style={{ color: "var(--scene-accent-strong)" }}>Java Full Stack</strong> (Java,
               Spring Boot, MySQL, REST APIs) architectures.
             </ScrollRevealText>
 

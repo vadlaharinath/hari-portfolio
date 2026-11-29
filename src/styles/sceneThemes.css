@@ -1,0 +1,271 @@
+/* ========================================================
+   BACKGROUND-AWARE COLOR SYSTEM (7 NATURAL SCENES)
+   Automatically adapts text, headings, buttons, badges,
+   and navbar contrast to match the active landscape scene.
+   ======================================================== */
+
+:root,
+[data-scene="everest"] {
+  --scene-text: #ffffff;
+  --scene-text-secondary: #e2e8f0;
+  --scene-text-muted: #cbd5e1;
+  --scene-text-shadow: 0 2px 14px rgba(6, 12, 24, 0.55);
+  --scene-accent: #38bdf8;
+  --scene-accent-strong: #0284c7;
+  --scene-heading-gradient: linear-gradient(135deg, #ffffff 0%, #bae6fd 55%, #38bdf8 100%);
+
+  --scene-surface: rgba(15, 23, 42, 0.24);
+  --scene-surface-hover: rgba(15, 23, 42, 0.36);
+  --scene-border: rgba(255, 255, 255, 0.26);
+  --scene-divider: rgba(255, 255, 255, 0.22);
+
+  --scene-btn-bg: #0f172a;
+  --scene-btn-bg-hover: #1e293b;
+  --scene-btn-text: #ffffff;
+  --scene-btn-border: rgba(255, 255, 255, 0.28);
+
+  --scene-btn-sec-bg: rgba(255, 255, 255, 0.14);
+  --scene-btn-sec-bg-hover: rgba(255, 255, 255, 0.26);
+  --scene-btn-sec-text: #ffffff;
+
+  --scene-badge-bg: rgba(15, 23, 42, 0.28);
+  --scene-badge-text: #f8fafc;
+  --scene-badge-border: rgba(255, 255, 255, 0.28);
+
+  --scene-nav-bg: rgba(15, 23, 42, 0.28);
+  --scene-nav-bg-scrolled: rgba(15, 23, 42, 0.48);
+  --scene-nav-text: #f8fafc;
+  --scene-nav-border: rgba(255, 255, 255, 0.24);
+  --scene-nav-underline: #38bdf8;
+
+  --scene-scroll-muted: rgba(226, 232, 240, 0.52);
+  --scene-scroll-active: #ffffff;
+}
+
+/* Scene 2: Beach & Ocean (bright sand/foam in lower half, blue sky above) */
+[data-scene="beach"] {
+  --scene-text: #0b1f3a;
+  --scene-text-secondary: #1e293b;
+  --scene-text-muted: #334155;
+  --scene-text-shadow: 0 1px 2px rgba(255, 255, 255, 0.35);
+  --scene-accent: #0369a1;
+  --scene-accent-strong: #0c4a6e;
+  --scene-heading-gradient: linear-gradient(135deg, #0b1f3a 0%, #0369a1 60%, #0284c7 100%);
+
+  --scene-surface: rgba(255, 255, 255, 0.52);
+  --scene-surface-hover: rgba(255, 255, 255, 0.68);
+  --scene-border: rgba(11, 31, 58, 0.18);
+  --scene-divider: rgba(11, 31, 58, 0.16);
+
+  --scene-btn-bg: #0b1f3a;
+  --scene-btn-bg-hover: #0369a1;
+  --scene-btn-text: #ffffff;
+  --scene-btn-border: #0b1f3a;
+
+  --scene-btn-sec-bg: rgba(255, 255, 255, 0.45);
+  --scene-btn-sec-bg-hover: rgba(255, 255, 255, 0.72);
+  --scene-btn-sec-text: #0b1f3a;
+
+  --scene-badge-bg: rgba(255, 255, 255, 0.54);
+  --scene-badge-text: #0b1f3a;
+  --scene-badge-border: rgba(11, 31, 58, 0.18);
+
+  --scene-nav-bg: rgba(255, 255, 255, 0.44);
+  --scene-nav-bg-scrolled: rgba(255, 255, 255, 0.66);
+  --scene-nav-text: #0b1f3a;
+  --scene-nav-border: rgba(11, 31, 58, 0.16);
+  --scene-nav-underline: #0284c7;
+
+  --scene-scroll-muted: rgba(30, 41, 59, 0.48);
+  --scene-scroll-active: #0b1f3a;
+}
+
+/* Scene 3: Sunset (bright orange/pink/golden sky) */
+[data-scene="sunset"] {
+  --scene-text: #1c1310;
+  --scene-text-secondary: #291d18;
+  --scene-text-muted: #443129;
+  --scene-text-shadow: 0 1px 2px rgba(255, 245, 235, 0.35);
+  --scene-accent: #c2410c;
+  --scene-accent-strong: #9a3412;
+  --scene-heading-gradient: linear-gradient(135deg, #1c1310 0%, #9a3412 55%, #c2410c 100%);
+
+  --scene-surface: rgba(255, 248, 242, 0.56);
+  --scene-surface-hover: rgba(255, 248, 242, 0.72);
+  --scene-border: rgba(41, 29, 24, 0.18);
+  --scene-divider: rgba(41, 29, 24, 0.16);
+
+  --scene-btn-bg: #291d18;
+  --scene-btn-bg-hover: #9a3412;
+  --scene-btn-text: #ffffff;
+  --scene-btn-border: #291d18;
+
+  --scene-btn-sec-bg: rgba(255, 248, 242, 0.48);
+  --scene-btn-sec-bg-hover: rgba(255, 248, 242, 0.75);
+  --scene-btn-sec-text: #1c1310;
+
+  --scene-badge-bg: rgba(255, 248, 242, 0.56);
+  --scene-badge-text: #1c1310;
+  --scene-badge-border: rgba(41, 29, 24, 0.18);
+
+  --scene-nav-bg: rgba(255, 248, 242, 0.48);
+  --scene-nav-bg-scrolled: rgba(255, 248, 242, 0.68);
+  --scene-nav-text: #1c1310;
+  --scene-nav-border: rgba(41, 29, 24, 0.16);
+  --scene-nav-underline: #c2410c;
+
+  --scene-scroll-muted: rgba(68, 49, 41, 0.5);
+  --scene-scroll-active: #1c1310;
+}
+
+/* Scene 4: Mountains with Forest (very bright misty top Lum=240, pine greens below) */
+[data-scene="mountain-forest"] {
+  --scene-text: #0f1f18;
+  --scene-text-secondary: #1e293b;
+  --scene-text-muted: #334155;
+  --scene-text-shadow: 0 1px 2px rgba(255, 255, 255, 0.35);
+  --scene-accent: #0f766e;
+  --scene-accent-strong: #115e59;
+  --scene-heading-gradient: linear-gradient(135deg, #0f1f18 0%, #0f766e 60%, #0d9488 100%);
+
+  --scene-surface: rgba(255, 255, 255, 0.56);
+  --scene-surface-hover: rgba(255, 255, 255, 0.74);
+  --scene-border: rgba(15, 31, 24, 0.18);
+  --scene-divider: rgba(15, 31, 24, 0.16);
+
+  --scene-btn-bg: #0f1f18;
+  --scene-btn-bg-hover: #0f766e;
+  --scene-btn-text: #ffffff;
+  --scene-btn-border: #0f1f18;
+
+  --scene-btn-sec-bg: rgba(255, 255, 255, 0.5);
+  --scene-btn-sec-bg-hover: rgba(255, 255, 255, 0.78);
+  --scene-btn-sec-text: #0f1f18;
+
+  --scene-badge-bg: rgba(255, 255, 255, 0.58);
+  --scene-badge-text: #0f1f18;
+  --scene-badge-border: rgba(15, 31, 24, 0.18);
+
+  --scene-nav-bg: rgba(255, 255, 255, 0.52);
+  --scene-nav-bg-scrolled: rgba(255, 255, 255, 0.74);
+  --scene-nav-text: #0f1f18;
+  --scene-nav-border: rgba(15, 31, 24, 0.16);
+  --scene-nav-underline: #0f766e;
+
+  --scene-scroll-muted: rgba(30, 41, 59, 0.5);
+  --scene-scroll-active: #0f1f18;
+}
+
+/* Scene 5: Sunset with Mountains (twilight blue/purple & mountain silhouettes) */
+[data-scene="sunset-mountains"] {
+  --scene-text: #ffffff;
+  --scene-text-secondary: #f1f5f9;
+  --scene-text-muted: #e2e8f0;
+  --scene-text-shadow: 0 2px 14px rgba(10, 8, 22, 0.55);
+  --scene-accent: #fb923c;
+  --scene-accent-strong: #f97316;
+  --scene-heading-gradient: linear-gradient(135deg, #ffffff 0%, #fed7aa 55%, #fb923c 100%);
+
+  --scene-surface: rgba(20, 14, 34, 0.28);
+  --scene-surface-hover: rgba(20, 14, 34, 0.44);
+  --scene-border: rgba(255, 255, 255, 0.26);
+  --scene-divider: rgba(255, 255, 255, 0.22);
+
+  --scene-btn-bg: #ffffff;
+  --scene-btn-bg-hover: #fed7aa;
+  --scene-btn-text: #140e22;
+  --scene-btn-border: #ffffff;
+
+  --scene-btn-sec-bg: rgba(255, 255, 255, 0.14);
+  --scene-btn-sec-bg-hover: rgba(255, 255, 255, 0.26);
+  --scene-btn-sec-text: #ffffff;
+
+  --scene-badge-bg: rgba(20, 14, 34, 0.34);
+  --scene-badge-text: #ffffff;
+  --scene-badge-border: rgba(255, 255, 255, 0.26);
+
+  --scene-nav-bg: rgba(20, 14, 34, 0.32);
+  --scene-nav-bg-scrolled: rgba(20, 14, 34, 0.54);
+  --scene-nav-text: #ffffff;
+  --scene-nav-border: rgba(255, 255, 255, 0.24);
+  --scene-nav-underline: #fb923c;
+
+  --scene-scroll-muted: rgba(241, 245, 249, 0.55);
+  --scene-scroll-active: #ffffff;
+}
+
+/* Scene 6: Forest with Sunset (bright misty sky top, golden sunlight through trees) */
+[data-scene="forest-sunset"] {
+  --scene-text: #1c1917;
+  --scene-text-secondary: #292524;
+  --scene-text-muted: #44403c;
+  --scene-text-shadow: 0 1px 2px rgba(255, 250, 240, 0.35);
+  --scene-accent: #b45309;
+  --scene-accent-strong: #92400e;
+  --scene-heading-gradient: linear-gradient(135deg, #1c1917 0%, #92400e 55%, #b45309 100%);
+
+  --scene-surface: rgba(255, 251, 244, 0.72);
+  --scene-surface-hover: rgba(255, 251, 244, 0.86);
+  --scene-border: rgba(28, 25, 23, 0.18);
+  --scene-divider: rgba(28, 25, 23, 0.16);
+
+  --scene-btn-bg: #1c1917;
+  --scene-btn-bg-hover: #92400e;
+  --scene-btn-text: #ffffff;
+  --scene-btn-border: #1c1917;
+
+  --scene-btn-sec-bg: rgba(255, 251, 244, 0.52);
+  --scene-btn-sec-bg-hover: rgba(255, 251, 244, 0.8);
+  --scene-btn-sec-text: #1c1917;
+
+  --scene-badge-bg: rgba(255, 251, 244, 0.62);
+  --scene-badge-text: #1c1917;
+  --scene-badge-border: rgba(28, 25, 23, 0.18);
+
+  --scene-nav-bg: rgba(255, 251, 244, 0.52);
+  --scene-nav-bg-scrolled: rgba(255, 251, 244, 0.76);
+  --scene-nav-text: #1c1917;
+  --scene-nav-border: rgba(28, 25, 23, 0.16);
+  --scene-nav-underline: #b45309;
+
+  --scene-scroll-muted: rgba(68, 64, 60, 0.5);
+  --scene-scroll-active: #1c1917;
+}
+
+/* Scene 7: Desert with Water (bright sky & bright sand dunes) */
+[data-scene="desert-oasis"] {
+  --scene-text: #1c1612;
+  --scene-text-secondary: #29211b;
+  --scene-text-muted: #4a3b31;
+  --scene-text-shadow: 0 1px 2px rgba(255, 251, 245, 0.35);
+  --scene-accent: #0f766e;
+  --scene-accent-strong: #115e59;
+  --scene-heading-gradient: linear-gradient(135deg, #1c1612 0%, #92400e 55%, #0f766e 100%);
+
+  --scene-surface: rgba(255, 251, 245, 0.72);
+  --scene-surface-hover: rgba(255, 251, 245, 0.86);
+  --scene-border: rgba(28, 22, 18, 0.18);
+  --scene-divider: rgba(28, 22, 18, 0.16);
+
+  --scene-btn-bg: #1c1612;
+  --scene-btn-bg-hover: #0f766e;
+  --scene-btn-text: #ffffff;
+  --scene-btn-border: #1c1612;
+
+  --scene-btn-sec-bg: rgba(255, 251, 245, 0.5);
+  --scene-btn-sec-bg-hover: rgba(255, 251, 245, 0.78);
+  --scene-btn-sec-text: #1c1612;
+
+  --scene-badge-bg: rgba(255, 251, 245, 0.6);
+  --scene-badge-text: #1c1612;
+  --scene-badge-border: rgba(28, 22, 18, 0.18);
+
+  --scene-nav-bg: rgba(255, 251, 245, 0.52);
+  --scene-nav-bg-scrolled: rgba(255, 251, 245, 0.76);
+  --scene-nav-text: #1c1612;
+  --scene-nav-border: rgba(28, 22, 18, 0.16);
+  --scene-nav-underline: #0f766e;
+
+  --scene-scroll-muted: rgba(74, 59, 49, 0.5);
+  --scene-scroll-active: #1c1612;
+}

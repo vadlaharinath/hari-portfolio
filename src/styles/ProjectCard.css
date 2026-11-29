@@ -1,48 +1,93 @@
 /* ========================================================
-   PROJECT CARD (AI-ERA COLORFUL WHITE THEME)
+   PROJECT CARD (TRANSPARENT EDITORIAL + HOVER NATURE REVEAL)
    ======================================================== */
 
 .project-card {
   position: relative;
   width: 380px;
-  min-height: 380px;
+  min-height: 390px;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 26px;
+  border-radius: 22px;
+  background: var(--scene-surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--scene-border);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.38s ease,
+              background 0.38s ease;
+  overflow: hidden;
+  flex-shrink: 0;
+  isolation: isolate;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  transform: translateY(-6px);
+  border-color: var(--scene-accent);
+}
+
+/* ========================================================
+   DYNAMIC HOVER-REVEAL NATURE BACKGROUND LAYER
+   ======================================================== */
+
+.project-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.project-card:hover .project-bg-layer,
+.project-card:focus-within .project-bg-layer,
+.project-card:active .project-bg-layer {
+  opacity: 1;
+}
+
+.project-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.01) translate3d(0, 0, 0);
+  transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.project-card:hover .project-bg-img,
+.project-card:focus-within .project-bg-img,
+.project-card:active .project-bg-img {
+  transform: scale(1.09) translate3d(0, 0, 0);
+}
+
+.project-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 10, 18, 0.32) 0%,
+    rgba(6, 10, 18, 0.48) 55%,
+    rgba(6, 10, 18, 0.68) 100%
+  );
+  pointer-events: none;
+}
+
+/* ========================================================
+   CARD FOREGROUND CONTENT
+   ======================================================== */
+
+.project-card-content {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 32px 28px;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.06),
-              0 4px 12px -2px rgba(99, 102, 241, 0.04);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-/* Gradient Top Accent Bar */
-.project-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--card-accent, linear-gradient(135deg, #6366f1, #06b6d4));
-  transition: height 0.3s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(99, 102, 241, 0.35);
-  box-shadow: 0 24px 48px -12px rgba(99, 102, 241, 0.18),
-              0 8px 20px -4px rgba(15, 23, 42, 0.08);
-}
-
-.project-card:hover::before {
-  height: 6px;
+  flex-grow: 1;
 }
 
 /* Card Top Bar */
@@ -54,29 +99,32 @@
 }
 
 .project-folder-icon {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
-  background: rgba(99, 102, 241, 0.08);
-  color: #6366f1;
+  background: var(--scene-badge-bg);
+  border: 1px solid var(--scene-badge-border);
+  color: var(--scene-accent-strong);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
-  transition: all 0.25s ease;
+  font-size: 18px;
+  transition: all 0.28s ease;
 }
 
 .project-card:hover .project-folder-icon {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
-  color: #ffffff;
-  transform: scale(1.08);
+  background: var(--scene-btn-bg);
+  border-color: var(--scene-btn-border);
+  color: var(--scene-btn-text);
+  transform: scale(1.06);
 }
 
 .project-number {
   font-family: var(--font-code);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
-  color: #94a3b8;
+  color: var(--scene-text-muted);
+  text-shadow: var(--scene-text-shadow);
   letter-spacing: 1px;
 }
 
@@ -84,18 +132,21 @@
 .project-title {
   font-size: 22px;
   font-weight: 800;
-  color: #0f172a;
-  letter-spacing: -0.5px;
+  color: var(--scene-text);
+  text-shadow: var(--scene-text-shadow);
+  letter-spacing: -0.4px;
   line-height: 1.3;
   margin-bottom: 12px;
+  transition: color 0.3s ease;
 }
 
 /* Description */
 .project-description {
   font-size: 14.5px;
   line-height: 1.7;
-  color: #475569;
-  margin-bottom: 24px;
+  color: var(--scene-text-secondary);
+  text-shadow: var(--scene-text-shadow);
+  margin-bottom: 22px;
   flex-grow: 1;
 }
 
@@ -104,52 +155,75 @@
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 .tech-badge {
-  padding: 5px 12px;
+  padding: 4.5px 11px;
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 600;
-  color: #4338ca;
-  background: rgba(99, 102, 241, 0.08);
-  border: 1px solid rgba(99, 102, 241, 0.15);
+  color: var(--scene-badge-text);
+  background: var(--scene-badge-bg);
+  border: 1px solid var(--scene-badge-border);
   transition: all 0.2s ease;
 }
 
 .tech-badge:hover {
-  background: rgba(99, 102, 241, 0.18);
+  background: var(--scene-surface-hover);
+  border-color: var(--scene-accent);
   transform: translateY(-1px);
 }
 
 /* Card Footer / Action Link */
 .card-footer {
-  border-top: 1px solid #f1f5f9;
-  padding-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid var(--scene-divider);
+  padding-top: 16px;
 }
 
 .github-action-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 18px;
-  border-radius: 12px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--scene-btn-bg);
+  border: 1px solid var(--scene-btn-border);
   font-size: 13px;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--scene-btn-text);
   text-decoration: none;
   transition: all 0.25s ease;
 }
 
 .github-action-btn:hover {
-  background: #0f172a;
-  color: #ffffff;
-  border-color: #0f172a;
+  background: var(--scene-btn-bg-hover);
+  color: var(--scene-btn-text);
+  border-color: var(--scene-accent);
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
+}
+
+.live-demo-btn {
+  border-color: var(--scene-border);
+  background: var(--scene-btn-sec-bg);
+  color: var(--scene-btn-sec-text);
+}
+
+/* On hover when dark nature scrim is active, keep card foreground crisp white */
+.project-card:hover .project-title,
+.project-card:hover .project-description,
+.project-card:hover .project-number {
+  color: #ffffff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
+
+.project-card:hover .tech-badge {
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.45);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
 .btn-icon {
@@ -158,7 +232,7 @@
 
 .btn-ext {
   font-size: 10px;
-  opacity: 0.7;
+  opacity: 0.75;
   transition: transform 0.2s ease;
 }
 
@@ -166,14 +240,23 @@
   transform: translate(2px, -2px);
 }
 
+/* Reduced motion & mobile responsiveness */
+@media (prefers-reduced-motion: reduce) {
+  .project-bg-layer,
+  .project-bg-img {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
 @media (max-width: 640px) {
   .project-card {
     width: 280px;
-    min-height: 280px;
-    padding: 16px 16px;
+    min-height: 290px;
+    padding: 18px 16px;
   }
 
   .project-title {
-    font-size: 17px;
+    font-size: 17.5px;
   }
 }

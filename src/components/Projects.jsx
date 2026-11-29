@@ -1,10 +1,16 @@
-import { memo } from "react";
+import { memo, useMemo } from "react";
 import ProjectCard from "./ProjectCard";
 import ScrollRevealText from "./ScrollRevealText";
 import projectsData from "../data/projectsData";
+import { assignProjectBackgrounds } from "../utils/projectNatureBg";
 import "../styles/Projects.css";
 
 function Projects() {
+  const assignedBackgrounds = useMemo(
+    () => assignProjectBackgrounds(projectsData),
+    []
+  );
+
   return (
     <section className="projects-section" id="projects">
       <div className="projects-container">
@@ -35,15 +41,21 @@ function Projects() {
           <div className="projects-track">
             {/* First Set */}
             {projectsData.map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
+              <ProjectCard
+                key={project.id ?? index}
+                project={project}
+                index={index}
+                assignedBg={assignedBackgrounds[index]}
+              />
             ))}
 
             {/* Duplicate Set For Smooth Infinite Loop */}
             {projectsData.map((project, index) => (
               <ProjectCard
-                key={`dup-${project.id}`}
+                key={`dup-${project.id ?? index}`}
                 project={project}
                 index={index}
+                assignedBg={assignedBackgrounds[index]}
               />
             ))}
           </div>

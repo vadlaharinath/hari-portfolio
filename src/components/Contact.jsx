@@ -31,16 +31,18 @@ function Contact() {
             <span>LET'S CONNECT</span>
           </div>
 
-          <h2 className="contact-heading">
-            Let's Build Something <br />
-            <span className="contact-gradient">Extraordinary</span>
-          </h2>
+          <div className="contact-intro-surface">
+            <h2 className="contact-heading">
+              Let's Build Something <br />
+              <span className="contact-gradient">Extraordinary</span>
+            </h2>
 
-          <p className="contact-description">
-            I'm actively seeking Full Stack Developer opportunities, full-time engineering
-            roles, and high-impact freelance projects. Whether you need an end-to-end web application built,
-            have a freelance contract, or want to discuss a software engineering role, feel free to reach out anytime!
-          </p>
+            <p className="contact-description">
+              I'm actively seeking Full Stack Developer opportunities, full-time engineering
+              roles, and high-impact freelance projects. Whether you need an end-to-end web application built,
+              have a freelance contract, or want to discuss a software engineering role, feel free to reach out anytime!
+            </p>
+          </div>
 
           <div className="status-badge-contact">
             <span className="live-dot" />

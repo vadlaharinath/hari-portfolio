@@ -73,10 +73,10 @@ function ScrollRevealText({
   end = "bottom 55%",
   scrub = 0.25,
   stagger = 0.05,
-  mutedOpacity = 0.42,
+  mutedOpacity = 0.48,
   activeOpacity = 1.0,
-  mutedColor = "#94a3b8",
-  activeColor = "#0f172a",
+  mutedColor = null,
+  activeColor = null,
   triggerSelector = null,
   style = {},
   ...rest
@@ -131,6 +131,7 @@ function ScrollRevealText({
       });
 
       // 1. All words smoothly transition opacity word-by-word
+      // Color stays inherited from background-aware CSS variables (--scene-text)
       tl.fromTo(
         words,
         { opacity: mutedOpacity },
@@ -142,8 +143,8 @@ function ScrollRevealText({
         0
       );
 
-      // 2. Default words smoothly transition color from muted grey to active color
-      if (defaultWords.length) {
+      // 2. Only animate explicit color when custom colors are explicitly passed
+      if (defaultWords.length && mutedColor && activeColor) {
         tl.fromTo(
           defaultWords,
           { color: mutedColor },
