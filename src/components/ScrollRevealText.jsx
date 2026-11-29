@@ -52,9 +52,8 @@ function wrapWords(node, keyPrefix = "w") {
       {
         ...node.props,
         key: node.key || keyPrefix,
-        className: `${node.props.className || ""} ${
-          hasCustomColor ? "has-custom-color" : ""
-        }`.trim(),
+        className: `${node.props.className || ""} ${hasCustomColor ? "has-custom-color" : ""
+          }`.trim(),
       },
       Children.map(node.props.children, (child, idx) =>
         wrapWords(child, `${keyPrefix}-${idx}`)
