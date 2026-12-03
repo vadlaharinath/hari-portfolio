@@ -1,11 +1,46 @@
 /* ========================================================
-   PROJECT CARD (TRANSPARENT EDITORIAL + HOVER NATURE REVEAL)
+   PROJECT CARD (3D FLIP: FRONT EDITORIAL -> BACK OVERVIEW)
    ======================================================== */
 
 .project-card {
   position: relative;
   width: 380px;
-  min-height: 390px;
+  height: 410px;
+  perspective: 1200px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.project-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover .project-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .project-card:hover .project-card-face {
+    border-color: var(--scene-accent);
+  }
+
+  .project-card:hover .project-bg-img {
+    transform: scale(1.09) translate3d(0, 0, 0);
+  }
+}
+
+.project-card.is-flipped .project-card-inner {
+  transform: rotateY(180deg);
+}
+
+.project-card-face {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   padding: 28px 26px;
@@ -14,39 +49,37 @@
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--scene-border);
-  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.38s ease,
-              background 0.38s ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   overflow: hidden;
-  flex-shrink: 0;
   isolation: isolate;
+  transition: border-color 0.38s ease, background 0.38s ease;
 }
 
-.project-card:hover,
-.project-card:focus-within {
-  transform: translateY(-6px);
+.project-card.is-flipped .project-card-face {
   border-color: var(--scene-accent);
 }
 
+.project-card-front {
+  transform: rotateY(0deg);
+}
+
+.project-card-back {
+  transform: rotateY(180deg);
+}
+
 /* ========================================================
-   DYNAMIC HOVER-REVEAL NATURE BACKGROUND LAYER
+   DYNAMIC HOVER-REVEAL NATURE BACKGROUND LAYER (BACK FACE)
    ======================================================== */
 
 .project-bg-layer {
   position: absolute;
   inset: 0;
   z-index: 0;
-  opacity: 0;
-  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 1;
   pointer-events: none;
   border-radius: inherit;
   overflow: hidden;
-}
-
-.project-card:hover .project-bg-layer,
-.project-card:focus-within .project-bg-layer,
-.project-card:active .project-bg-layer {
-  opacity: 1;
 }
 
 .project-bg-img {
@@ -54,14 +87,12 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
-  transform: scale(1.01) translate3d(0, 0, 0);
+  transform: scale(1.02) translate3d(0, 0, 0);
   transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
 
-.project-card:hover .project-bg-img,
-.project-card:focus-within .project-bg-img,
-.project-card:active .project-bg-img {
+.project-card.is-flipped .project-bg-img {
   transform: scale(1.09) translate3d(0, 0, 0);
 }
 
@@ -70,9 +101,9 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(6, 10, 18, 0.32) 0%,
-    rgba(6, 10, 18, 0.48) 55%,
-    rgba(6, 10, 18, 0.68) 100%
+    rgba(6, 10, 18, 0.55) 0%,
+    rgba(6, 10, 18, 0.68) 55%,
+    rgba(6, 10, 18, 0.82) 100%
   );
   pointer-events: none;
 }
@@ -212,18 +243,71 @@
   color: var(--scene-btn-sec-text);
 }
 
-/* On hover when dark nature scrim is active, keep card foreground crisp white */
-.project-card:hover .project-title,
-.project-card:hover .project-description,
-.project-card:hover .project-number {
+/* Back Face Overview Styling */
+.back-top-bar {
+  margin-bottom: 14px;
+}
+
+.overview-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.project-back-title,
+.project-back-content .project-number {
   color: #ffffff;
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
 }
 
-.project-card:hover .tech-badge {
+.project-back-title {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.project-overview-text {
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(248, 250, 252, 0.94);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+  margin-bottom: 14px;
+}
+
+.project-highlights-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project-highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
   color: #f8fafc;
-  background: rgba(15, 23, 42, 0.45);
-  border-color: rgba(255, 255, 255, 0.28);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.highlight-icon {
+  flex-shrink: 0;
+  font-size: 10px;
+  color: #38bdf8;
+}
+
+.back-card-footer {
+  border-top-color: rgba(255, 255, 255, 0.22);
 }
 
 .btn-icon {
@@ -242,21 +326,95 @@
 
 /* Reduced motion & mobile responsiveness */
 @media (prefers-reduced-motion: reduce) {
+  .project-card-inner,
   .project-bg-layer,
   .project-bg-img {
     transition: none !important;
-    transform: none !important;
   }
 }
 
 @media (max-width: 640px) {
   .project-card {
-    width: 280px;
-    min-height: 290px;
-    padding: 18px 16px;
+    width: 268px;
+    height: 300px;
+  }
+
+  .project-card-face {
+    padding: 16px 16px;
+    border-radius: 18px;
+  }
+
+  .card-top-bar {
+    margin-bottom: 10px;
+  }
+
+  .project-folder-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+    border-radius: 10px;
   }
 
   .project-title {
-    font-size: 17.5px;
+    font-size: 16.5px;
+    margin-bottom: 6px;
+  }
+
+  .project-description {
+    font-size: 12.5px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .tech-container {
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+
+  .tech-badge {
+    padding: 3.5px 9px;
+    font-size: 10.5px;
+  }
+
+  .card-footer {
+    padding-top: 10px;
+  }
+
+  .github-action-btn {
+    padding: 7px 13px;
+    font-size: 12px;
+  }
+
+  .overview-badge {
+    padding: 4px 10px;
+    font-size: 10px;
+  }
+
+  .project-back-title {
+    font-size: 16.5px;
+    margin-bottom: 6px;
+  }
+
+  .project-overview-text {
+    font-size: 12px;
+    line-height: 1.48;
+    margin-bottom: 8px;
+  }
+
+  .project-highlights-list {
+    gap: 5px;
+  }
+
+  .project-highlight-item {
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .highlight-icon {
+    font-size: 9.5px;
+  }
+
+  .back-card-footer {
+    display: none;
   }
 }

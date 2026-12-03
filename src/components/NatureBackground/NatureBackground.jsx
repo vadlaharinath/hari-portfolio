@@ -17,8 +17,8 @@ export const NATURE_SCENES = [
   {
     id: "beach",
     title: "Coastal Horizon",
-    image: "/scenes/scene-2-beach.jpg",
-    alt: "Natural beach landscape with ocean waves and water reflections",
+    image: "https://images.unsplash.com/photo-1525018216262-0045329f898a?auto=format&fit=crop&w=1920&q=85",
+    alt: "Wide natural sunset beach landscape with glowing sky, ocean, and shoreline",
     tint: "linear-gradient(180deg, rgba(6, 14, 24, 0.24) 0%, rgba(6, 14, 24, 0.14) 50%, rgba(6, 14, 24, 0.32) 100%)",
     atmosphere: "ocean",
   },

@@ -13,6 +13,7 @@ import {
 import {
   SiReact,
   SiJavascript,
+  SiTypescript,
   SiHtml5,
   SiBootstrap,
   SiNodedotjs,
@@ -156,6 +157,7 @@ function Skills() {
       skills: [
         { name: "React.js", icon: SiReact, color: "#61DAFB" },
         { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
+        { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
         { name: "HTML5", icon: SiHtml5, color: "#E34F26" },
         { name: "CSS3", icon: FaCss3Alt, color: "#1572B6" },
         { name: "Bootstrap", icon: SiBootstrap, color: "#7952B3" },

@@ -11,6 +11,7 @@ import {
 import {
   SiReact,
   SiJavascript,
+  SiTypescript,
   SiHtml5,
   SiNodedotjs,
   SiExpress,
@@ -44,6 +45,7 @@ const EARTH_TICKER_SKILLS = [
   { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
   { name: "MySQL", icon: SiMysql, color: "#00758F" },
   { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
+  { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
   { name: "HTML5", icon: SiHtml5, color: "#E34F26" },
   { name: "CSS3", icon: FaCss3Alt, color: "#1572B6" },
   { name: "AWS", icon: FaAws, color: "#FF9900" },
@@ -124,51 +126,37 @@ function Home() {
 
           <h2 className="role">Full Stack Developer</h2>
 
-          {/* Interactive Code Typing Terminal */}
-          <div className="typing-box">
-            <div className="typing-header">
-              <span className="terminal-dot dot-red" />
-              <span className="terminal-dot dot-yellow" />
-              <span className="terminal-dot dot-green" />
-              <span className="terminal-file">skills.config.ts</span>
-            </div>
-
-            <div className="typing-body">
-              <span className="code-keyword">const</span>{" "}
-              <span className="code-var">technologies</span> = [
-              <div className="type-anim-wrap">
-                <span className="code-quote">"</span>
-                <TypeAnimation
-                  sequence={[
-                    "React.js",
-                    1500,
-                    "Java",
-                    1500,
-                    "Node.js",
-                    1500,
-                    "Express.js",
-                    1500,
-                    "MongoDB",
-                    1500,
-                    "Spring Boot",
-                    1500,
-                    "JavaScript",
-                    1500,
-                    "HTML5 & CSS3",
-                    1500,
-                    "REST APIs",
-                    1500,
-                    "MySQL",
-                    1500,
-                  ]}
-                  speed={50}
-                  repeat={Infinity}
-                  className="typing-text"
-                />
-                <span className="code-quote">"</span>
-              </div>
-              ];
-            </div>
+          {/* Skills Typing Animation */}
+          <div className="skills-typing-only">
+            <TypeAnimation
+              sequence={[
+                "React.js",
+                1500,
+                "TypeScript",
+                1500,
+                "Java",
+                1500,
+                "Node.js",
+                1500,
+                "Express.js",
+                1500,
+                "MongoDB",
+                1500,
+                "Spring Boot",
+                1500,
+                "JavaScript",
+                1500,
+                "HTML5 & CSS3",
+                1500,
+                "REST APIs",
+                1500,
+                "MySQL",
+                1500,
+              ]}
+              speed={50}
+              repeat={Infinity}
+              className="skills-typing-text"
+            />
           </div>
 
           <ScrollRevealText

@@ -6,6 +6,7 @@ import EarthBackground, { EARTH_RADIUS } from "../EarthBackground/EarthBackgroun
 import {
   SiReact,
   SiJavascript,
+  SiTypescript,
   SiHtml5,
   SiNodedotjs,
   SiExpress,
@@ -104,6 +105,14 @@ const SKILLS_CONFIG = [
     lat: (26 * Math.PI) / 180,
     lon: (36 * Math.PI) / 180,
     extraDistance: 0.15,
+  },
+  {
+    name: "TypeScript",
+    icon: SiTypescript,
+    color: "#3178C6",
+    lat: (38 * Math.PI) / 180,
+    lon: (108 * Math.PI) / 180,
+    extraDistance: 0.14,
   },
   {
     name: "Spring Boot",

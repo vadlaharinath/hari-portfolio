@@ -52,6 +52,19 @@
   user-select: none;
 }
 
+@media (min-width: 769px) {
+  .nature-scene-layer[data-scene="sunset-mountains"] .nature-scene-img {
+    object-position: center bottom;
+  }
+}
+
+.nature-scene-layer[data-scene="beach"] .nature-scene-img,
+.nature-scene-layer[data-scene="beach"] .nature-scene-img.is-zooming {
+  animation: none;
+  transform: scale(1) translate3d(0, 0, 0);
+  object-position: center center;
+}
+
 /* Slow cinematic camera zoom */
 .nature-scene-img.is-zooming {
   animation: natureCameraZoom 26s ease-in-out infinite alternate;
