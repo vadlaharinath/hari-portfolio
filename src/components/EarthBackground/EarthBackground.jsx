@@ -31,19 +31,6 @@ function EarthFallback() {
           metalness={0}
         />
       </mesh>
-
-      {/* Blue atmospheric rim */}
-      <mesh scale={1.035}>
-        <sphereGeometry args={[EARTH_RADIUS, 48, 48]} />
-        <meshBasicMaterial
-          color="#258bff"
-          transparent
-          opacity={0.14}
-          side={THREE.BackSide}
-          blending={THREE.AdditiveBlending}
-          depthWrite={false}
-        />
-      </mesh>
     </group>
   );
 }
@@ -86,33 +73,6 @@ function Earth({ rotationRef, rotationSpeed = 0.11 }) {
           map={texture}
           roughness={0.95}
           metalness={0}
-        />
-      </mesh>
-
-      {/* Blue atmospheric rim */}
-      <mesh scale={1.035}>
-        <sphereGeometry args={[EARTH_RADIUS, 48, 48]} />
-
-        <meshBasicMaterial
-          color="#258bff"
-          transparent
-          opacity={0.14}
-          side={THREE.BackSide}
-          blending={THREE.AdditiveBlending}
-          depthWrite={false}
-        />
-      </mesh>
-
-      {/* Soft outer atmosphere */}
-      <mesh scale={1.09}>
-        <sphereGeometry args={[EARTH_RADIUS, 48, 48]} />
-
-        <meshBasicMaterial
-          color="#176bce"
-          transparent
-          opacity={0.03}
-          side={THREE.BackSide}
-          depthWrite={false}
         />
       </mesh>
 
