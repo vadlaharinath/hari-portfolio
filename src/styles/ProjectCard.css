@@ -257,18 +257,13 @@
   font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-}
-
-.project-back-title,
-.project-back-content .project-number {
-  color: #ffffff;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+  color: var(--scene-accent-strong);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
 }
 
 .project-back-title {
+  color: var(--scene-text);
   font-size: 20px;
   margin-bottom: 10px;
 }
@@ -276,8 +271,7 @@
 .project-overview-text {
   font-size: 14px;
   line-height: 1.65;
-  color: rgba(248, 250, 252, 0.94);
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+  color: var(--scene-text-secondary);
   margin-bottom: 14px;
 }
 
@@ -296,18 +290,17 @@
   gap: 8px;
   font-size: 13px;
   font-weight: 500;
-  color: #f8fafc;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+  color: var(--scene-text);
 }
 
 .highlight-icon {
   flex-shrink: 0;
   font-size: 10px;
-  color: #38bdf8;
+  color: var(--scene-accent);
 }
 
 .back-card-footer {
-  border-top-color: rgba(255, 255, 255, 0.22);
+  border-top-color: var(--scene-divider);
 }
 
 .btn-icon {

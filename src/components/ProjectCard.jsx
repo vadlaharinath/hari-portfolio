@@ -1,17 +1,10 @@
-import { memo, useMemo, useState } from "react";
+import { memo, useState } from "react";
 import { FaGithub, FaExternalLinkAlt, FaFolder, FaArrowRight } from "react-icons/fa";
 import ScrollRevealText from "./ScrollRevealText";
-import { resolveSingleProjectBackground } from "../utils/projectNatureBg";
 import "../styles/ProjectCard.css";
 
-function ProjectCard({ project, assignedBg = null }) {
+function ProjectCard({ project }) {
   const [isFlipped, setIsFlipped] = useState(false);
-
-  // Use pre-resolved adjacent-safe background or resolve deterministically by project ID/metadata
-  const natureBg = useMemo(
-    () => assignedBg || resolveSingleProjectBackground(project),
-    [assignedBg, project]
-  );
 
   const overviewText = project.overview || project.description;
 
@@ -23,7 +16,6 @@ function ProjectCard({ project, assignedBg = null }) {
   return (
     <article
       className={`project-card ${isFlipped ? "is-flipped" : ""}`}
-      style={{ "--card-accent": natureBg?.accent }}
       onClick={handleCardClick}
       onMouseLeave={() => setIsFlipped(false)}
     >
@@ -100,20 +92,6 @@ function ProjectCard({ project, assignedBg = null }) {
 
         {/* ================= BACK FACE (OVERVIEW) ================= */}
         <div className="project-card-face project-card-back">
-          {/* Dynamic Nature Background Layer */}
-          {natureBg && (
-            <div className="project-bg-layer" aria-hidden="true">
-              <img
-                src={natureBg.image}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className="project-bg-img"
-              />
-              <div className="project-bg-scrim" />
-            </div>
-          )}
-
           <div className="project-card-content project-back-content">
             <div>
               <div className="card-top-bar back-top-bar">

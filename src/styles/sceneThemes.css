@@ -6,40 +6,40 @@
 
 :root,
 [data-scene="everest"] {
-  --scene-text: #ffffff;
-  --scene-text-secondary: #e2e8f0;
-  --scene-text-muted: #cbd5e1;
-  --scene-text-shadow: 0 2px 14px rgba(6, 12, 24, 0.55);
-  --scene-accent: #38bdf8;
-  --scene-accent-strong: #0284c7;
-  --scene-heading-gradient: linear-gradient(135deg, #ffffff 0%, #bae6fd 55%, #38bdf8 100%);
+  --scene-text: #18181b;
+  --scene-text-secondary: #52525b;
+  --scene-text-muted: #71717a;
+  --scene-text-shadow: none;
+  --scene-accent: #7c3aed;
+  --scene-accent-strong: #6d28d9;
+  --scene-heading-gradient: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
 
-  --scene-surface: rgba(15, 23, 42, 0.24);
-  --scene-surface-hover: rgba(15, 23, 42, 0.36);
-  --scene-border: rgba(255, 255, 255, 0.26);
-  --scene-divider: rgba(255, 255, 255, 0.22);
+  --scene-surface: rgba(255, 255, 255, 0.88);
+  --scene-surface-hover: #ffffff;
+  --scene-border: rgba(24, 24, 27, 0.09);
+  --scene-divider: rgba(24, 24, 27, 0.09);
 
-  --scene-btn-bg: #0f172a;
-  --scene-btn-bg-hover: #1e293b;
+  --scene-btn-bg: #18181b;
+  --scene-btn-bg-hover: #27272a;
   --scene-btn-text: #ffffff;
-  --scene-btn-border: rgba(255, 255, 255, 0.28);
+  --scene-btn-border: #18181b;
 
-  --scene-btn-sec-bg: rgba(255, 255, 255, 0.14);
-  --scene-btn-sec-bg-hover: rgba(255, 255, 255, 0.26);
-  --scene-btn-sec-text: #ffffff;
+  --scene-btn-sec-bg: #ffffff;
+  --scene-btn-sec-bg-hover: #f4f4f5;
+  --scene-btn-sec-text: #18181b;
 
-  --scene-badge-bg: rgba(15, 23, 42, 0.28);
-  --scene-badge-text: #f8fafc;
-  --scene-badge-border: rgba(255, 255, 255, 0.28);
+  --scene-badge-bg: rgba(255, 255, 255, 0.9);
+  --scene-badge-text: #3f3f46;
+  --scene-badge-border: rgba(24, 24, 27, 0.1);
 
-  --scene-nav-bg: rgba(15, 23, 42, 0.28);
-  --scene-nav-bg-scrolled: rgba(15, 23, 42, 0.48);
-  --scene-nav-text: #f8fafc;
-  --scene-nav-border: rgba(255, 255, 255, 0.24);
-  --scene-nav-underline: #38bdf8;
+  --scene-nav-bg: rgba(255, 255, 255, 0.78);
+  --scene-nav-bg-scrolled: rgba(255, 255, 255, 0.94);
+  --scene-nav-text: #18181b;
+  --scene-nav-border: rgba(24, 24, 27, 0.08);
+  --scene-nav-underline: #7c3aed;
 
-  --scene-scroll-muted: rgba(226, 232, 240, 0.52);
-  --scene-scroll-active: #ffffff;
+  --scene-scroll-muted: rgba(82, 82, 91, 0.45);
+  --scene-scroll-active: #18181b;
 }
 
 /* Scene 2: Beach & Ocean (bright sand/foam in lower half, blue sky above) */

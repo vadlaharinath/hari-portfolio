@@ -1,15 +1,10 @@
-import { memo, useMemo } from "react";
+import { memo } from "react";
 import ProjectCard from "./ProjectCard";
 import ScrollRevealText from "./ScrollRevealText";
 import projectsData from "../data/projectsData";
-import { assignProjectBackgrounds } from "../utils/projectNatureBg";
 import "../styles/Projects.css";
 
 function Projects() {
-  const assignedBackgrounds = useMemo(
-    () => assignProjectBackgrounds(projectsData),
-    []
-  );
 
   return (
     <section className="projects-section" id="projects">
@@ -44,8 +39,6 @@ function Projects() {
               <ProjectCard
                 key={project.id ?? index}
                 project={project}
-                index={index}
-                assignedBg={assignedBackgrounds[index]}
               />
             ))}
 
@@ -54,8 +47,6 @@ function Projects() {
               <ProjectCard
                 key={`dup-${project.id ?? index}`}
                 project={project}
-                index={index}
-                assignedBg={assignedBackgrounds[index]}
               />
             ))}
           </div>

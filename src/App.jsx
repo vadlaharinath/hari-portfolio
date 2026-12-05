@@ -5,7 +5,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./styles/App.css";
 import ScrollProgress from "./components/ScrollProgress";
 import Navbar from "./components/Navbar";
-import NatureBackground from "./components/NatureBackground/NatureBackground";
 import Home from "./components/Home";
 import About from "./components/About";
 import Skills from "./components/Skills";
@@ -124,9 +123,6 @@ function App() {
 
   return (
     <div className="app-wrapper">
-      {/* Cinematic 7-Scene Nature Background Storytelling */}
-      <NatureBackground />
-
       {/* Top Animated Scroll Progress Indicator */}
       <ScrollProgress />
 

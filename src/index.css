@@ -3,56 +3,56 @@
 
 :root {
   /* ========================================================
-     CINEMATIC DARK NATURE PALETTE
+     CLEAN WARM OFF-WHITE EDITORIAL PALETTE
      ======================================================== */
   
   /* Background Canvas */
-  --bg: #060a12;
-  --bg-secondary: #0b1120;
-  --bg-gradient: #060a12;
+  --bg: #f7f6f2;
+  --bg-secondary: #ffffff;
+  --bg-gradient: #f7f6f2;
 
-  /* Card Surfaces & Dark Glassmorphism */
-  --card: rgba(10, 16, 28, 0.58);
-  --card-hover: rgba(14, 22, 38, 0.72);
-  --card-solid: #0f172a;
-  --card-glass: rgba(12, 19, 34, 0.54);
-  --card-border: rgba(255, 255, 255, 0.12);
-  --card-border-hover: rgba(56, 189, 248, 0.35);
+  /* Card Surfaces & Clean Editorial Glass */
+  --card: rgba(255, 255, 255, 0.88);
+  --card-hover: #ffffff;
+  --card-solid: #ffffff;
+  --card-glass: rgba(255, 255, 255, 0.86);
+  --card-border: rgba(24, 24, 27, 0.08);
+  --card-border-hover: rgba(124, 58, 237, 0.35);
 
   /* Shadows */
-  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 12px 32px -8px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 24px 52px -12px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 28px -8px rgba(56, 189, 248, 0.25);
+  --shadow-sm: 0 4px 16px rgba(24, 24, 27, 0.05);
+  --shadow-md: 0 12px 32px -8px rgba(24, 24, 27, 0.08);
+  --shadow-lg: 0 24px 52px -12px rgba(24, 24, 27, 0.12);
+  --shadow-glow: 0 0 28px -8px rgba(124, 58, 237, 0.18);
 
   /* Typography Colors */
-  --text: #f8fafc;
-  --text-muted: #e2e8f0;
-  --subtext: #cbd5e1;
-  --subtext-light: #94a3b8;
+  --text: #18181b;
+  --text-muted: #52525b;
+  --subtext: #52525b;
+  --subtext-light: #71717a;
 
-  /* Subtle Cyan & Natural Accents */
-  --primary-color: #38bdf8;
-  --primary-hover: #0ea5e9;
-  --secondary-color: #22d3ee;
-  --accent-pink: #f472b6;
-  --accent-amber: #fbbf24;
-  --accent-emerald: #34d399;
+  /* Violet & Indigo Accents */
+  --primary-color: #7c3aed;
+  --primary-hover: #6d28d9;
+  --secondary-color: #6366f1;
+  --accent-pink: #ec4899;
+  --accent-amber: #f59e0b;
+  --accent-emerald: #10b981;
 
-  --gradient-primary: linear-gradient(135deg, #f8fafc 0%, #7dd3fc 50%, #38bdf8 100%);
-  --gradient-warm: linear-gradient(135deg, #fb923c 0%, #f472b6 100%);
-  --gradient-aurora: linear-gradient(135deg, #34d399 0%, #38bdf8 100%);
-  --gradient-text: linear-gradient(135deg, #ffffff 0%, #bae6fd 60%, #38bdf8 100%);
-  --gradient-glass: linear-gradient(135deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.45) 100%);
+  --gradient-primary: linear-gradient(135deg, #18181b 0%, #7c3aed 65%, #6366f1 100%);
+  --gradient-warm: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+  --gradient-aurora: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+  --gradient-text: linear-gradient(135deg, #7c3aed 0%, #6366f1 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 100%);
 
   /* Badges & Tags */
-  --badge-bg: rgba(56, 189, 248, 0.10);
-  --badge-text: #7dd3fc;
-  --badge-border: rgba(56, 189, 248, 0.22);
+  --badge-bg: rgba(124, 58, 237, 0.08);
+  --badge-text: #5b21b6;
+  --badge-border: rgba(124, 58, 237, 0.18);
 
   /* Global Borders */
-  --border: rgba(255, 255, 255, 0.12);
-  --border-focus: #38bdf8;
+  --border: rgba(24, 24, 27, 0.09);
+  --border-focus: #7c3aed;
 
   /* Global Smooth Animation & Transition Curves (Apple / Awwwards Standard) */
   --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
