@@ -256,10 +256,10 @@
 
 .skill-chip:hover {
   border-color: color-mix(in srgb, var(--skill-color, var(--card-color)) 65%, transparent);
-  background: rgba(255, 255, 255, 0.16);
-  color: #ffffff;
+  background: var(--scene-surface-hover);
+  color: var(--scene-text);
   transform: translateY(-2.5px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 16px rgba(24, 24, 27, 0.08);
 }
 
 .skill-chip:hover .skill-chip-icon {

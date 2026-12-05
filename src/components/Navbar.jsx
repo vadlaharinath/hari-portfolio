@@ -45,7 +45,6 @@ function Navbar() {
       <div className="navbar">
         {/* Logo */}
         <a href="#home" className="logo" onClick={() => setMenuOpen(false)}>
-          <span className="logo-indicator" />
           <span className="logo-gradient">Hari</span>
           <span className="logo-suffix">.dev</span>
         </a>

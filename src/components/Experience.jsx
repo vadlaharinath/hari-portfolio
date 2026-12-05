@@ -221,7 +221,6 @@ function Experience() {
                         height="160"
                         className="id-avatar-img"
                       />
-                      <span className="id-avatar-verified" />
                     </div>
                     <div className="id-profile-info">
                       <span className="id-holder-name">Vadla Harinath</span>
